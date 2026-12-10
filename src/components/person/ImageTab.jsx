@@ -6,6 +6,7 @@ import { toast } from '../../store/uiStore';
 import { readImageFile } from '../../utils/image';
 import { uid } from '../../utils/id';
 import Avatar from '../ui/Avatar';
+import { useImageAspect, fitZoom } from '../../hooks/useImageAspect';
 
 export default function ImageTab({ person }) {
   const updatePerson = useTreeStore((s) => s.updatePerson);
@@ -15,6 +16,8 @@ export default function ImageTab({ person }) {
   const [busy, setBusy] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const photo = person.photo;
+  const aspect = useImageAspect(photo?.src);
+  const fit = Math.round(fitZoom(aspect) * 100) / 100;
 
   const opts = { maxSize: privacy.imageMaxSize, quality: privacy.imageQuality };
 
@@ -87,7 +90,7 @@ export default function ImageTab({ person }) {
           <h4 className="label flex items-center gap-1"><Move size={12} /> Position &amp; crop</h4>
           <div className="space-y-2.5 text-[0.8rem]">
             {[
-              { key: 'zoom', label: 'Zoom', min: 1, max: 3, step: 0.05, fmt: (v) => `${v.toFixed(2)}×` },
+              { key: 'zoom', label: 'Zoom', min: 0.25, max: 3, step: 0.05, fmt: (v) => `${v.toFixed(2)}×` },
               { key: 'x', label: 'Horizontal', min: 0, max: 100, step: 1, fmt: (v) => `${v}%` },
               { key: 'y', label: 'Vertical', min: 0, max: 100, step: 1, fmt: (v) => `${v}%` },
             ].map((s) => (
@@ -101,7 +104,8 @@ export default function ImageTab({ person }) {
               <span className="text-muted text-[0.75rem]">Preview</span>
               <Avatar person={person} size={48} shape="circle" />
               <Avatar person={person} size={40} shape="rounded" />
-              <button type="button" className="btn btn-ghost btn-sm ml-auto" onClick={() => setCrop({ x: 50, y: 50, zoom: 1 })}>Reset</button>
+              <button type="button" className="btn btn-ghost btn-sm ml-auto" title="Zoom out to show the whole photo" onClick={() => setCrop({ x: 50, y: 50, zoom: fit })}>Fit</button>
+              <button type="button" className="btn btn-ghost btn-sm" title="Fill the frame" onClick={() => setCrop({ x: 50, y: 50, zoom: 1 })}>Reset</button>
             </div>
           </div>
         </section>

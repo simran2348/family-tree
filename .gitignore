@@ -2,5 +2,23 @@ node_modules
 dist
 .DS_Store
 
-# Your family data (written by json-server). Not committed so personal details stay private.
-server/db.json
+# Family data: never commit it, it contains personal details.
+# json-server database (and any copy or backup of it)
+db.json
+db.*.json
+*.db.json
+# Other local database files, in case one is added later
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+# Exported trees and backups
+*.ged
+*.gedcom
+family-tree*.json
+backup*/
+
+# Local environment files (API URLs, keys)
+.env
+.env.*
+!.env.example

@@ -41,7 +41,8 @@ export default function Header() {
   const profile = useSettingsStore((s) => s.profile);
 
   return (
-    <header className="h-13 shrink-0 flex items-center gap-2 px-2 sm:px-3 bg-header text-header-fg border-b border-black/10 relative z-30">
+    // z-40 keeps header menus above the person panel (z-30) and below settings and dialogs.
+    <header className="h-13 shrink-0 flex items-center gap-2 px-2 sm:px-3 bg-header text-header-fg border-b border-black/10 relative z-40">
       <button type="button" className="icon-btn !text-header-fg hover:!bg-header-fg/12 md:hidden" onClick={toggleSidebar} aria-label="Toggle person panel">
         <PanelLeft size={18} />
       </button>

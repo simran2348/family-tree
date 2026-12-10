@@ -10,6 +10,8 @@ export default function Modal({ title, subtitle, icon: Icon, onClose, children, 
     const focusable = el?.querySelector('input:not([type=hidden]), select, textarea, button:not([data-close])');
     focusable?.focus();
     const onKey = (e) => {
+      // A floating panel (e.g. the date picker) handles its own Escape and Tab.
+      if (document.querySelector('[data-floating]')) return;
       if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); }
       if (e.key === 'Tab' && el) {
         const items = [...el.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((n) => !n.disabled);

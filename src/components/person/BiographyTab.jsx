@@ -70,7 +70,7 @@ export function BiographyFields({ register, control, errors }) {
         {fields.map((f, i) => (
           <div key={f.id} className="mt-2 p-2 rounded-[var(--radius)] border border-line bg-surface-alt/40 space-y-1.5">
             <div className="flex gap-1.5">
-              <div className="w-28 shrink-0"><DateInput register={register} name={`events.${i}.date`} rules={dateRules} error={errors.events?.[i]?.date} placeholder="Date" /></div>
+              <div className="w-36 shrink-0"><DateInput register={register} name={`events.${i}.date`} rules={dateRules} error={errors.events?.[i]?.date} placeholder="Date" /></div>
               <input className="input flex-1" placeholder="Event title" {...register(`events.${i}.title`)} />
               <button type="button" className="icon-btn" onClick={() => remove(i)} aria-label="Remove event"><X size={14} /></button>
             </div>
